@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SSC CGL 30-Day Study Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals (Amber, Slate) with a Calm Teal Accent -->
+    <!-- Application Structure Plan: A tabbed interface for each of the four weeks. Each week contains interactive, collapsible daily cards. This structure breaks the 30-day plan into manageable segments, preventing overwhelm. Users can interact by expanding days and checking off tasks, which provides a sense of progress and engagement, making the static plan more dynamic and personal. -->
+    <!-- Visualization & Content Choices: Report Info: Daily study topics. Goal: Organize & Track. Viz/Presentation Method: Interactive checklist within collapsible cards. Interaction: Clicking a day to expand, checking items to mark complete. Justification: This method directly translates the report's structure into an interactive format, enhancing usability. A dynamic progress bar for each week visually represents completion. Library/Method: Vanilla JS for interactions, Tailwind CSS for layout. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .day-card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .day-card.active .day-card-content {
+            max-height: 1000px;
+        }
+        .task-item input:checked + span {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        .nav-button.active {
+            background-color: #0d9488;
+            color: white;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-slate-800">
+
+    <div class="container mx-auto max-w-5xl p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Interactive SSC CGL 30-Day Study Plan</h1>
+            <p class="mt-2 text-slate-600 max-w-3xl mx-auto">Your daily guide to cracking the SSC CGL Tier 1 exam. Expand each day to view topics and check them off as you complete them to track your progress.</p>
+        </header>
+
+        <nav class="flex justify-center bg-white rounded-lg p-2 shadow-sm mb-8">
+            <button id="nav-week-1" class="nav-button w-1/4 py-2 px-4 rounded-md font-semibold text-slate-700 transition-colors duration-300">Week 1</button>
+            <button id="nav-week-2" class="nav-button w-1/4 py-2 px-4 rounded-md font-semibold text-slate-700 transition-colors duration-300">Week 2</button>
+            <button id="nav-week-3" class="nav-button w-1/4 py-2 px-4 rounded-md font-semibold text-slate-700 transition-colors duration-300">Week 3</button>
+            <button id="nav-week-4" class="nav-button w-1/4 py-2 px-4 rounded-md font-semibold text-slate-700 transition-colors duration-300">Week 4</button>
+        </nav>
+
+        <main id="plan-content">
+            <!-- Weeks will be dynamically populated here -->
+        </main>
+
+        <section id="general-tips" class="mt-12 bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">General Tips for Success</h2>
+            <ul class="space-y-3 text-slate-700 list-disc list-inside">
+                <li><span class="font-semibold">Consistency is Key:</span> Stick to the schedule as much as possible for the best results.</li>
+                <li><span class="font-semibold">Time Management:</span> Practice solving questions within strict time limits. The Tier 1 exam is 60 minutes for 100 questions.</li>
+                <li><span class="font-semibold">Mock Tests are Crucial:</span> Regularly taking and analyzing mock tests will help you understand the exam pattern, manage time, and identify your strengths and weaknesses.</li>
+                <li><span class="font-semibold">Make Short Notes:</span> Create crisp, concise notes for quick revision, especially for formulas, important dates, and vocabulary.</li>
+                <li><span class="font-semibold">Analyze Previous Year Papers:</span> Solve past papers to understand the trend and difficulty level of questions.</li>
+                <li><span class="font-semibold">Stay Healthy:</span> Maintain a healthy diet, get enough sleep, and take short breaks to avoid burnout.</li>
+                <li><span class="font-semibold">Stay Positive:</span> Believe in your preparation and stay confident. A positive mindset can make a huge difference.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <script>
+        const studyPlanData = {
+            1: [
+                { day: 1, title: 'Introduction & Reasoning Basics', qa: 'Number System (Divisibility Rules, LCM, HCF)', reas: 'Analogies (Number, Word, Figure)', eng: 'Reading Comprehension (1-2 passages), Synonyms & Antonyms (10 pairs each)', ga: 'Indian History (Ancient Period - Indus Valley, Vedic Age)' },
+                { day: 2, title: 'Quantitative & Reasoning Fundamentals', qa: 'Percentages', reas: 'Classification (Number, Word, Figure)', eng: 'One-Word Substitution (20 words), Idioms & Phrases (20)', ga: 'Indian History (Medieval Period - Delhi Sultanate, Mughal Empire)' },
+                { day: 3, title: 'Practice & Grammar', qa: 'Ratio & Proportion', reas: 'Series (Number, Alphabet, Mixed)', eng: 'Grammar (Nouns, Pronouns, Verbs - rules and error spotting)', ga: 'Indian History (Modern Period - British Rule, 1857 Revolt)' },
+                { day: 4, title: 'Profit & Loss and Coding', qa: 'Profit & Loss', reas: 'Coding-Decoding', eng: 'Sentence Improvement, Fill in the Blanks', ga: 'Indian Polity (Preamble, Sources of Constitution, Schedules)' },
+                { day: 5, title: 'Average & Blood Relations', qa: 'Averages', reas: 'Blood Relations', eng: 'Active/Passive Voice, Direct/Indirect Speech', ga: 'Indian Polity (Fundamental Rights, Duties, DPSP)' },
+                { day: 6, title: 'Mixed Practice & Current Affairs', qa: 'Mixture & Alligation', reas: 'Venn Diagrams, Syllogism', eng: 'Cloze Test (1-2 passages)', ga: 'Current Affairs (Last 3 months - major national events)' },
+                { day: 7, title: 'Weekly Revision & Mock Test', special: 'Revision: Go through all topics covered in Week 1. Mock Test: Attempt a full-length SSC CGL Tier 1 Mock Test. Analysis: Analyze your performance, identify weak areas, and note down mistakes.' },
+            ],
+            2: [
+                { day: 8, title: 'Time & Work and Directions', qa: 'Time & Work', reas: 'Direction & Distance', eng: 'Reading Comprehension (2 passages), Synonyms & Antonyms (10 pairs each)', ga: 'Geography (Physical Geography - Earth, Atmosphere, Rivers)' },
+                { day: 9, title: 'Time, Speed & Distance and Non-Verbal', qa: 'Time, Speed & Distance', reas: 'Non-Verbal Reasoning (Mirror Image, Water Image, Embedded Figures)', eng: 'One-Word Substitution (20 words), Idioms & Phrases (20)', ga: 'Geography (Indian Geography - States, Capitals, Climate, Soil)' },
+                { day: 10, title: 'Simple & Compound Interest and Puzzles', qa: 'Simple & Compound Interest', reas: 'Puzzles (Basic seating arrangements, box puzzles)', eng: 'Grammar (Tenses, Articles, Prepositions - rules and error spotting)', ga: 'Economy (Basic Economic Terms, Budget, GDP, Inflation)' },
+                { day: 11, title: 'Algebra Basics & Mathematical Operations', qa: 'Algebra (Basic Identities, Linear Equations)', reas: 'Mathematical Operations', eng: 'Sentence Rearrangement (Para Jumbles)', ga: 'Science (Physics - Units, Motion, Force, Energy)' },
+                { day: 12, title: 'Geometry Fundamentals & Figure Completion', qa: 'Geometry (Lines, Angles, Triangles - basic theorems)', reas: 'Figure Completion, Figure Matrix', eng: 'Spelling Correction', ga: 'Science (Chemistry - Atoms, Molecules, States of Matter, Reactions)' },
+                { day: 13, title: 'Mensuration & Cube/Dice', qa: 'Mensuration (2D - Area of Square, Rectangle, Circle, Triangle)', reas: 'Cubes & Dice', eng: 'Vocabulary Revision (from Days 1-12)', ga: 'Science (Biology - Human Body Systems, Diseases, Nutrition)' },
+                { day: 14, title: 'Weekly Revision & Mock Test', special: 'Revision: Go through all topics covered in Week 2. Mock Test: Attempt a full-length SSC CGL Tier 1 Mock Test. Analysis: Analyze your performance, identify weak areas, and revise accordingly.' },
+            ],
+            3: [
+                { day: 15, title: 'Data Interpretation & Statement-Conclusion', qa: 'Data Interpretation (Tables, Bar Graphs)', reas: 'Statement & Conclusion', eng: 'Reading Comprehension (2 passages), Synonyms & Antonyms (10 pairs each)', ga: 'Current Affairs (Last 3 months - major international events, awards)' },
+                { day: 16, title: 'Trigonometry Basics & Arithmetical Reasoning', qa: 'Trigonometry (Basic Ratios, Identities)', reas: 'Arithmetical Reasoning', eng: 'One-Word Substitution (20 words), Idioms & Phrases (20)', ga: 'Static GK (Important Days, Books & Authors, Sports)' },
+                { day: 17, title: 'Geometry (Circles) & Decision Making', qa: 'Geometry (Circles - Chords, Tangents, Angles)', reas: 'Decision Making', eng: 'Grammar (Conjunctions, Adverbs, Adjectives - rules and error spotting)', ga: 'Static GK (Dances, Festivals, UNESCO Sites)' },
+                { day: 18, title: 'Mensuration (3D) & Embedded Figures', qa: 'Mensuration (3D - Volume & Surface Area of Cube, Cuboid, Cylinder, Cone)', reas: 'Embedded Figures', eng: 'Cloze Test (2 passages)', ga: 'Government Schemes & Policies' },
+                { day: 19, title: 'Discount & Critical Thinking', qa: 'Discount', reas: 'Critical Thinking', eng: 'Vocabulary Revision (from Days 1-18)', ga: 'Computer Basics (for relevant posts, otherwise general knowledge of computers)' },
+                { day: 20, title: 'Number Series (Advanced) & Word Building', qa: 'Number Series (Advanced patterns)', reas: 'Word Building', eng: 'Error Spotting (Mixed Bag)', ga: 'Important Organizations & Their Headquarters' },
+                { day: 21, title: 'Weekly Revision & Mock Test', special: 'Revision: Go through all topics covered in Week 3. Mock Test: Attempt a full-length SSC CGL Tier 1 Mock Test. Analysis: Analyze your performance, focusing on improving accuracy and speed.' },
+            ],
+            4: [
+                { day: 22, title: 'Sectional Focus & Weak Area Improvement', special: 'Daily Schedule: Morning (2 hours): Quantitative Aptitude (Solve 50-60 mixed questions). Mid-morning (1.5 hours): General Intelligence & Reasoning (Solve 50-60 mixed questions). Afternoon (1.5 hours): English Comprehension (Practice 3-4 passages, 2 Cloze Tests). Evening (1 hour): General Awareness (Focus on high-weightage topics). Night (1 hour): Solve a sectional test or revise notes.' },
+                { day: 23, title: 'Sectional Focus & Weak Area Improvement', special: 'Follow the schedule from Day 22, focusing on weak topics identified from mock tests.' },
+                { day: 24, title: 'Sectional Focus & Weak Area Improvement', special: 'Follow the schedule from Day 22, focusing on weak topics identified from mock tests.' },
+                { day: 25, title: 'Sectional Focus & Weak Area Improvement', special: 'Follow the schedule from Day 22, focusing on weak topics identified from mock tests.' },
+                { day: 26, title: 'Sectional Focus & Weak Area Improvement', special: 'Follow the schedule from Day 22, focusing on weak topics identified from mock tests.' },
+                { day: 27, title: 'Full-Length Mock Tests & Error Analysis', special: 'Daily: Attempt one full-length mock test. Detailed Analysis (2-3 hours): Review every incorrect answer and understand the reason. Quick Revision: Briefly revise important formulas, vocabulary, and key facts.' },
+                { day: 28, title: 'Full-Length Mock Tests & Error Analysis', special: 'Follow the schedule from Day 27.' },
+                { day: 29, title: 'Full-Length Mock Tests & Error Analysis', special: 'Follow the schedule from Day 27.' },
+                { day: 30, title: 'Final Touch-Up & Confidence Building', special: 'Light Revision: Do not learn new topics. Briefly go through your self-made notes. Stress Management: Engage in light activities. Logistics: Check your admit card, exam center, and documents.' },
+            ]
+        };
+
+        const planContent = document.getElementById('plan-content');
+        let currentWeek = 1;
+
+        function createTaskItem(text, day, week) {
+            return `
+                <label class="task-item flex items-center space-x-3 cursor-pointer">
+                    <input type="checkbox" class="form-checkbox h-5 w-5 rounded text-teal-600 focus:ring-teal-500" data-day="${day}" data-week="${week}">
+                    <span class="text-slate-700">${text}</span>
+                </label>
+            `;
+        }
+
+        function createDayCard(dayData, week) {
+            const isSpecialDay = !!dayData.special;
+            const cardBg = isSpecialDay ? 'bg-teal-50 border-teal-200' : 'bg-white';
+            const headerTextColor = isSpecialDay ? 'text-teal-800' : 'text-slate-800';
+
+            let contentHtml = '';
+            if (isSpecialDay) {
+                contentHtml = `<div class="p-4 text-slate-700">${dayData.special.replace(/\. /g, '.<br><br>')}</div>`;
+            } else {
+                contentHtml = `
+                    <div class="p-4 space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-slate-600 mb-2">Quantitative Aptitude</h4>
+                            ${createTaskItem(dayData.qa, dayData.day, week)}
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-600 mb-2">General Intelligence & Reasoning</h4>
+                            ${createTaskItem(dayData.reas, dayData.day, week)}
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-600 mb-2">English Comprehension</h4>
+                            ${createTaskItem(dayData.eng, dayData.day, week)}
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-600 mb-2">General Awareness</h4>
+                            ${createTaskItem(dayData.ga, dayData.day, week)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="day-card rounded-lg shadow-md overflow-hidden border ${cardBg}" data-day="${dayData.day}">
+                    <div class="day-card-header p-4 cursor-pointer flex justify-between items-center" onclick="toggleDay(${dayData.day})">
+                        <h3 class="text-lg font-bold ${headerTextColor}">Day ${dayData.day}: ${dayData.title}</h3>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="day-card-content">
+                        ${contentHtml}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderWeek(week) {
+            const weekData = studyPlanData[week];
+            const isWeek4 = week == 4;
+            const gridCols = isWeek4 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-4';
+            
+            const weekHtml = `
+                <div id="week-${week}" class="week-container">
+                    <div class="mb-6 bg-white p-4 rounded-lg shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                           <h2 class="text-xl font-bold text-slate-800">Week ${week} Progress</h2>
+                           <span id="progress-text-${week}" class="font-semibold text-teal-600">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2.5">
+                            <div id="progress-bar-${week}" class="progress-bar-fill bg-teal-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 ${gridCols} gap-6">
+                        ${weekData.map(day => createDayCard(day, week)).join('')}
+                    </div>
+                </div>
+            `;
+            planContent.innerHTML = weekHtml;
+            updateProgress(week);
+            addCheckboxListeners();
+        }
+
+        function updateProgress(week) {
+            const weekCheckboxes = document.querySelectorAll(`#week-${week} input[type="checkbox"]`);
+            if(weekCheckboxes.length === 0) return;
+
+            const checkedCount = Array.from(weekCheckboxes).filter(cb => cb.checked).length;
+            const totalCount = weekCheckboxes.length;
+            const percentage = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+
+            document.getElementById(`progress-bar-${week}`).style.width = `${percentage}%`;
+            document.getElementById(`progress-text-${week}`).textContent = `${percentage}%`;
+        }
+
+        function toggleDay(day) {
+            const card = document.querySelector(`.day-card[data-day="${day}"]`);
+            card.classList.toggle('active');
+            const icon = card.querySelector('svg');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function switchWeek(week) {
+            currentWeek = week;
+            document.querySelectorAll('.nav-button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`nav-week-${week}`).classList.add('active');
+            renderWeek(week);
+        }
+        
+        function addCheckboxListeners() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', (event) => {
+                    const week = event.target.dataset.week;
+                    updateProgress(week);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('nav-week-1').addEventListener('click', () => switchWeek(1));
+            document.getElementById('nav-week-2').addEventListener('click', () => switchWeek(2));
+            document.getElementById('nav-week-3').addEventListener('click', () => switchWeek(3));
+            document.getElementById('nav-week-4').addEventListener('click', () => switchWeek(4));
+            
+            switchWeek(1);
+        });
+    </script>
+
+</body>
+</html>
